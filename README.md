@@ -8,15 +8,19 @@ API e serviços locais do Rollrift. O projeto usa NestJS, Prisma, PostgreSQL e K
 - Docker Desktop com Docker Compose v2
 - Node.js 24 e npm (para comandos de desenvolvimento e testes fora do Docker)
 
-## Clonar e iniciar a stack
+## Clonar e iniciar a aplicação completa
+
+Clone os repositórios lado a lado para que o Compose encontre o frontend:
 
 ```bash
+mkdir rollrift && cd rollrift
 git clone https://github.com/jeanfonsecaaquino/rollrift-backend.git
+git clone https://github.com/jeanfonsecaaquino/rollrift-frontend.git
 cd rollrift-backend
-docker compose up --build
+docker compose -f docker-compose.full.yml up --build
 ```
 
-Na primeira inicialização, o Compose aguarda o PostgreSQL, aplica as migrações e executa o seed local. Depois, os endereços são:
+Na primeira inicialização, o Compose aguarda o PostgreSQL, aplica as migrações, executa o seed local e inicia a interface. Depois, os endereços são:
 
 - API: <http://localhost:3000/api/v1>
 - Documentação OpenAPI: <http://localhost:3000/docs>
@@ -24,7 +28,9 @@ Na primeira inicialização, o Compose aguarda o PostgreSQL, aplica as migraçõ
 - Serviço de autenticação local: <http://localhost:8080>
 - Aplicação web: rode o repositório `rollrift-frontend` em <http://localhost:5173>
 
-O frontend encaminha `/api` para a API na porta 3000. Para iniciar a interface, siga o README do repositório `rollrift-frontend`.
+O frontend encaminha `/api` para a API na porta 3000. O arquivo `docker-compose.full.yml` inclui o Compose do backend e adiciona o frontend do repositório irmão.
+
+Para iniciar somente API, banco e autenticação, use `docker compose up --build` neste repositório. Depois, siga o README do `rollrift-frontend` para rodar a interface com Vite.
 
 ## Variáveis de ambiente
 
@@ -73,7 +79,7 @@ Esse último comando apaga os dados locais persistidos.
 - `src/domain`: regras e modelos do jogo
 - `prisma`: schema, migrações e seed local
 - `infra/keycloak`: realm e tema de autenticação para desenvolvimento
+- `contratos`: contratos de API, identidade, importação e operação compartilhados
 - `test`: testes de integração
-- `contratos`: contratos compartilhados com o frontend
 
 Não use os dados de desenvolvimento como contas ou segredos de produção.
