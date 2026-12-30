@@ -1,0 +1,256 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+enum CampaignRole {
+ GM
+ PLAYER
+}
+enum Access {
+ READ
+ CONTROL
+}
+enum Audience {
+ PUBLIC
+ GM
+ BLIND
+}
+model User {
+ id String @id @default(uuid()) @db.Uuid
+ subject String @unique
+ email String
+ name String
+ createdAt DateTime @default(now())
+ memberships Membership[]
+ campaigns Campaign[]
+ characters Character[]
+ grants CharacterGrant[]
+ drafts Draft[]
+ macros Macro[]
+ rolls Roll[]
+ messages ChatMessage[]
+ assets Asset[]
+ imports ImportPreview[]
+ preferences Preference?
+}
+model SystemRelease {
+ id String @id
+ systemId String
+ edition String
+ version String
+ name String
+ schema Json
+ creationConfig Json
+ diceConfig Json
+ catalog Json
+ campaigns Campaign[]
+ @@unique([systemId,edition,version])
+}
+model Campaign {
+ id String @id @default(uuid()) @db.Uuid
+ name String
+ ownerId String @db.Uuid
+ owner User @relation(fields:[ownerId],references:[id])
+ systemReleaseId String
+ systemRelease SystemRelease @relation(fields:[systemReleaseId],references:[id])
+ config Json
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ memberships Membership[]
+ characters Character[]
+ drafts Draft[]
+ macros Macro[]
+ rolls Roll[]
+ messages ChatMessage[]
+ scenes Scene[]
+ assets Asset[]
+ handouts Handout[]
+ imports ImportPreview[]
+ audits AuditEvent[]
+}
+model Membership {
+ campaignId String @db.Uuid
+ userId String @db.Uuid
+ role CampaignRole
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ @@id([campaignId,userId])
+}
+model Character {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ ownerId String @db.Uuid
+ owner User @relation(fields:[ownerId],references:[id])
+ name String
+ data Json
+ gmNotes String @default("")
+ portraitAssetId String? @db.Uuid
+ creation Json?
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ grants CharacterGrant[]
+ macros Macro[]
+ rolls Roll[]
+ tokens Token[]
+ @@index([campaignId])
+}
+model CharacterGrant {
+ characterId String @db.Uuid
+ userId String @db.Uuid
+ access Access
+ character Character @relation(fields:[characterId],references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ @@id([characterId,userId])
+}
+model Draft {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id])
+ name String
+ mode String
+ data Json
+ rulesSnapshot Json
+ completedCharacterId String? @db.Uuid
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ @@index([campaignId,authorId])
+}
+model Macro {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ characterId String @db.Uuid
+ character Character @relation(fields:[characterId],references:[id],onDelete:Cascade)
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id])
+ name String
+ definition Json
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ @@index([campaignId])
+}
+model Roll {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ characterId String @db.Uuid
+ character Character @relation(fields:[characterId],references:[id])
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id])
+ commandId String @db.Uuid
+ name String
+ audience Audience
+ result Json
+ createdAt DateTime @default(now())
+ @@unique([authorId,commandId])
+ @@index([campaignId,createdAt])
+}
+model ChatMessage {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id])
+ commandId String @db.Uuid
+ text String
+ audience Audience
+ createdAt DateTime @default(now())
+ @@unique([authorId,commandId])
+ @@index([campaignId,createdAt])
+}
+model Scene {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ name String
+ active Boolean @default(false)
+ settings Json
+ objects Json
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ tokens Token[]
+ @@index([campaignId])
+}
+model Token {
+ id String @id @default(uuid()) @db.Uuid
+ sceneId String @db.Uuid
+ scene Scene @relation(fields:[sceneId],references:[id],onDelete:Cascade)
+ characterId String @db.Uuid
+ character Character @relation(fields:[characterId],references:[id],onDelete:Cascade)
+ col Float
+ row Float
+ revision Int @default(1)
+ @@index([sceneId])
+}
+model Asset {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ ownerId String @db.Uuid
+ owner User @relation(fields:[ownerId],references:[id])
+ name String
+ key String @unique
+ mime String
+ size Int
+ width Int
+ height Int
+ shared Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@index([campaignId])
+}
+model Handout {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ name String
+ text String
+ shared Boolean @default(false)
+ assetId String? @db.Uuid
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ @@index([campaignId])
+}
+model ImportPreview {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id])
+ data Json
+ warnings Json
+ committedCharacterId String? @db.Uuid
+ createdAt DateTime @default(now())
+}
+model Preference {
+ userId String @id @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ data Json
+ revision Int @default(1)
+}
+model CommandReceipt {
+ id String @id @default(uuid()) @db.Uuid
+ userId String @db.Uuid
+ commandId String @db.Uuid
+ scope String
+ fingerprint String
+ result Json
+ createdAt DateTime @default(now())
+ @@unique([userId,commandId])
+}
+model AuditEvent {
+ id String @id @default(uuid()) @db.Uuid
+ campaignId String @db.Uuid
+ campaign Campaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+ actorId String @db.Uuid
+ action String
+ resourceId String
+ details Json
+ createdAt DateTime @default(now())
+ @@index([campaignId,createdAt])
+}

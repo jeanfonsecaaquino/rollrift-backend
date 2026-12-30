@@ -1,0 +1,3504 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "IdentityController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Identity / systems"
+        ]
+      }
+    },
+    "/api/v1/systems": {
+      "get": {
+        "operationId": "IdentityController_systems",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Identity / systems"
+        ]
+      }
+    },
+    "/api/v1/preferences": {
+      "get": {
+        "operationId": "IdentityController_preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Identity / systems"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityController_preferencesUpdate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "theme": {
+                    "type": "string",
+                    "enum": [
+                      "dark",
+                      "light"
+                    ]
+                  },
+                  "accent": {
+                    "type": "string"
+                  },
+                  "motion": {
+                    "type": "boolean"
+                  },
+                  "compact": {
+                    "type": "boolean"
+                  },
+                  "leftCollapsed": {
+                    "type": "boolean"
+                  },
+                  "chatCollapsed": {
+                    "type": "boolean"
+                  },
+                  "immersive": {
+                    "type": "boolean"
+                  },
+                  "layout": {
+                    "type": "string",
+                    "enum": [
+                      "balanced",
+                      "focus",
+                      "history"
+                    ]
+                  },
+                  "entryCategories": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "backgrounds",
+                        "disciplines",
+                        "virtues",
+                        "resources",
+                        "merits",
+                        "flaws",
+                        "powers",
+                        "weapons",
+                        "equipment"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "theme",
+                  "accent",
+                  "motion",
+                  "compact",
+                  "leftCollapsed",
+                  "chatCollapsed",
+                  "immersive",
+                  "layout"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Identity / systems"
+        ]
+      }
+    },
+    "/api/v1/campaigns": {
+      "get": {
+        "operationId": "CampaignController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "systemReleaseId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "systemReleaseId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}": {
+      "get": {
+        "operationId": "CampaignController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/snapshot": {
+      "get": {
+        "operationId": "CampaignController_snapshot",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/members": {
+      "get": {
+        "operationId": "CampaignController_members",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/members/{userId}": {
+      "put": {
+        "operationId": "CampaignController_setMember",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "GM",
+                      "PLAYER"
+                    ]
+                  }
+                },
+                "required": [
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/config": {
+      "get": {
+        "operationId": "CampaignController_config",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "put": {
+        "operationId": "CampaignController_configUpdate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "creation": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "edition": {
+                        "type": "string",
+                        "enum": [
+                          "V20"
+                        ]
+                      },
+                      "version": {
+                        "type": "integer"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "attributeBudgets": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "attributeBaseline": {
+                        "type": "integer"
+                      },
+                      "attributeMax": {
+                        "type": "integer"
+                      },
+                      "skillBudgets": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "skillBaseMax": {
+                        "type": "integer"
+                      },
+                      "skillMax": {
+                        "type": "integer"
+                      },
+                      "backgroundPoints": {
+                        "type": "integer"
+                      },
+                      "backgroundMax": {
+                        "type": "integer"
+                      },
+                      "disciplinePoints": {
+                        "type": "integer"
+                      },
+                      "disciplineMax": {
+                        "type": "integer"
+                      },
+                      "virtuePoints": {
+                        "type": "integer"
+                      },
+                      "virtueMax": {
+                        "type": "integer"
+                      },
+                      "freePoints": {
+                        "type": "integer"
+                      },
+                      "flawCap": {
+                        "type": "integer"
+                      },
+                      "backgrounds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "disciplines": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "costs": {
+                        "type": "object",
+                        "properties": {
+                          "attribute": {
+                            "type": "integer"
+                          },
+                          "skill": {
+                            "type": "integer"
+                          },
+                          "background": {
+                            "type": "integer"
+                          },
+                          "discipline": {
+                            "type": "integer"
+                          },
+                          "virtue": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "attribute",
+                          "skill",
+                          "background",
+                          "discipline",
+                          "virtue"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "resourceCosts": {
+                        "type": "object",
+                        "properties": {
+                          "Humanidade": {
+                            "type": "integer"
+                          },
+                          "Força de vontade": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "Humanidade",
+                          "Força de vontade"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "merits": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "flaws": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "edition",
+                      "version",
+                      "label",
+                      "attributeBudgets",
+                      "attributeBaseline",
+                      "attributeMax",
+                      "skillBudgets",
+                      "skillBaseMax",
+                      "skillMax",
+                      "backgroundPoints",
+                      "backgroundMax",
+                      "disciplinePoints",
+                      "disciplineMax",
+                      "virtuePoints",
+                      "virtueMax",
+                      "freePoints",
+                      "flawCap",
+                      "backgrounds",
+                      "disciplines",
+                      "costs",
+                      "resourceCosts",
+                      "merits",
+                      "flaws"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "dice": {
+                    "type": "object",
+                    "properties": {
+                      "systemId": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "integer"
+                      },
+                      "sides": {
+                        "oneOf": [
+                          {
+                            "type": "number",
+                            "enum": [
+                              10
+                            ]
+                          },
+                          {
+                            "type": "number",
+                            "enum": [
+                              20
+                            ]
+                          }
+                        ]
+                      },
+                      "successAt": {
+                        "type": "integer"
+                      },
+                      "criticalSuccess": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "criticalFailure": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "required": [
+                      "systemId",
+                      "label",
+                      "version",
+                      "sides",
+                      "successAt",
+                      "criticalSuccess",
+                      "criticalFailure"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "revision",
+                  "creation",
+                  "dice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/characters": {
+      "get": {
+        "operationId": "CampaignController_characters",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_createCharacter",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "traits": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "backgrounds": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "disciplines": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "virtues": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "resources": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "merits": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "flaws": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "bio": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "entries": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "category": {
+                              "type": "string",
+                              "enum": [
+                                "backgrounds",
+                                "disciplines",
+                                "virtues",
+                                "resources",
+                                "merits",
+                                "flaws",
+                                "powers",
+                                "weapons",
+                                "equipment"
+                              ]
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "rating": {
+                              "type": "integer"
+                            },
+                            "maxRating": {
+                              "type": "integer"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "roll": {
+                              "type": "object",
+                              "properties": {
+                                "mode": {
+                                  "type": "string",
+                                  "enum": [
+                                    "pool",
+                                    "sum"
+                                  ]
+                                },
+                                "terms": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "source": {
+                                        "type": "string",
+                                        "enum": [
+                                          "traits",
+                                          "backgrounds",
+                                          "disciplines",
+                                          "virtues",
+                                          "resources",
+                                          "entry",
+                                          "rating",
+                                          "fixed"
+                                        ]
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "diceCount": {
+                                  "type": "integer"
+                                },
+                                "modifier": {
+                                  "type": "integer"
+                                },
+                                "target": {
+                                  "type": "integer"
+                                },
+                                "audience": {
+                                  "type": "string",
+                                  "enum": [
+                                    "PUBLIC",
+                                    "GM",
+                                    "BLIND"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "terms"
+                              ],
+                              "additionalProperties": false,
+                              "nullable": true
+                            },
+                            "shortcut": {
+                              "type": "boolean"
+                            },
+                            "quantity": {
+                              "type": "integer"
+                            },
+                            "weight": {
+                              "type": "number"
+                            },
+                            "equipped": {
+                              "type": "boolean"
+                            },
+                            "damage": {
+                              "type": "string"
+                            },
+                            "range": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "category",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "traits"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/drafts": {
+      "post": {
+        "operationId": "CampaignController_createDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "GUIDED",
+                      "FREE"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/macros": {
+      "get": {
+        "operationId": "CampaignController_macros",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_createMacro",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "characterId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "definition": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "string"
+                      },
+                      "b": {
+                        "type": "string"
+                      },
+                      "bonus": {
+                        "type": "integer"
+                      },
+                      "difficulty": {
+                        "type": "integer"
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "PUBLIC",
+                          "GM",
+                          "BLIND"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "a",
+                      "b",
+                      "bonus",
+                      "difficulty",
+                      "audience"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "characterId",
+                  "name",
+                  "definition"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/rolls": {
+      "get": {
+        "operationId": "CampaignController_rolls",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_roll",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "characterId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "sides": {
+                    "type": "integer"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "GM",
+                      "BLIND"
+                    ]
+                  }
+                },
+                "required": [
+                  "commandId",
+                  "characterId",
+                  "count",
+                  "sides",
+                  "audience"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/messages": {
+      "get": {
+        "operationId": "CampaignController_messages",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_message",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "GM",
+                      "BLIND"
+                    ]
+                  }
+                },
+                "required": [
+                  "commandId",
+                  "text",
+                  "audience"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/scenes": {
+      "get": {
+        "operationId": "CampaignController_scenes",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_sceneCreate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "settings": {
+                    "type": "object",
+                    "properties": {
+                      "unitSize": {
+                        "type": "number"
+                      },
+                      "unitName": {
+                        "type": "string"
+                      },
+                      "snap": {
+                        "type": "boolean"
+                      },
+                      "backgroundAssetId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                      },
+                      "backgroundMode": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "fill"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "unitSize",
+                      "unitName",
+                      "snap",
+                      "backgroundAssetId",
+                      "backgroundMode"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/handouts": {
+      "get": {
+        "operationId": "CampaignController_handouts",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignController_handoutCreate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "shared": {
+                    "type": "boolean"
+                  },
+                  "assetId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name",
+                  "text",
+                  "shared"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/catalog": {
+      "get": {
+        "operationId": "CampaignController_catalog",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/imports/preview": {
+      "post": {
+        "operationId": "CampaignController_preview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "rollrift-v1",
+                      "prototype-v1"
+                    ]
+                  },
+                  "payload": {}
+                },
+                "required": [
+                  "format"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Campaigns / snapshots"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}": {
+      "get": {
+        "operationId": "CharacterController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      },
+      "patch": {
+        "operationId": "CharacterController_patch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "traits": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "backgrounds": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "disciplines": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "virtues": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "resources": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "merits": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "flaws": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "points": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "bio": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "entries": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "category": {
+                              "type": "string",
+                              "enum": [
+                                "backgrounds",
+                                "disciplines",
+                                "virtues",
+                                "resources",
+                                "merits",
+                                "flaws",
+                                "powers",
+                                "weapons",
+                                "equipment"
+                              ]
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "rating": {
+                              "type": "integer"
+                            },
+                            "maxRating": {
+                              "type": "integer"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "roll": {
+                              "type": "object",
+                              "properties": {
+                                "mode": {
+                                  "type": "string",
+                                  "enum": [
+                                    "pool",
+                                    "sum"
+                                  ]
+                                },
+                                "terms": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "source": {
+                                        "type": "string",
+                                        "enum": [
+                                          "traits",
+                                          "backgrounds",
+                                          "disciplines",
+                                          "virtues",
+                                          "resources",
+                                          "entry",
+                                          "rating",
+                                          "fixed"
+                                        ]
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "diceCount": {
+                                  "type": "integer"
+                                },
+                                "modifier": {
+                                  "type": "integer"
+                                },
+                                "target": {
+                                  "type": "integer"
+                                },
+                                "audience": {
+                                  "type": "string",
+                                  "enum": [
+                                    "PUBLIC",
+                                    "GM",
+                                    "BLIND"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "terms"
+                              ],
+                              "additionalProperties": false,
+                              "nullable": true
+                            },
+                            "shortcut": {
+                              "type": "boolean"
+                            },
+                            "quantity": {
+                              "type": "integer"
+                            },
+                            "weight": {
+                              "type": "number"
+                            },
+                            "equipped": {
+                              "type": "boolean"
+                            },
+                            "damage": {
+                              "type": "string"
+                            },
+                            "range": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "category",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "traits"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gmNotes": {
+                    "type": "string"
+                  },
+                  "portraitAssetId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/grants/{userId}": {
+      "put": {
+        "operationId": "CharacterController_grant",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "access": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "READ",
+                      "CONTROL"
+                    ]
+                  }
+                },
+                "required": [
+                  "access"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/entries": {
+      "post": {
+        "operationId": "CharacterController_entryCreate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "entry": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "backgrounds",
+                          "disciplines",
+                          "virtues",
+                          "resources",
+                          "merits",
+                          "flaws",
+                          "powers",
+                          "weapons",
+                          "equipment"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "type": "integer"
+                      },
+                      "maxRating": {
+                        "type": "integer"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "roll": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "pool",
+                              "sum"
+                            ]
+                          },
+                          "terms": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "source": {
+                                  "type": "string",
+                                  "enum": [
+                                    "traits",
+                                    "backgrounds",
+                                    "disciplines",
+                                    "virtues",
+                                    "resources",
+                                    "entry",
+                                    "rating",
+                                    "fixed"
+                                  ]
+                                },
+                                "key": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "diceCount": {
+                            "type": "integer"
+                          },
+                          "modifier": {
+                            "type": "integer"
+                          },
+                          "target": {
+                            "type": "integer"
+                          },
+                          "audience": {
+                            "type": "string",
+                            "enum": [
+                              "PUBLIC",
+                              "GM",
+                              "BLIND"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "terms"
+                        ],
+                        "additionalProperties": false,
+                        "nullable": true
+                      },
+                      "shortcut": {
+                        "type": "boolean"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "type": "number"
+                      },
+                      "equipped": {
+                        "type": "boolean"
+                      },
+                      "damage": {
+                        "type": "string"
+                      },
+                      "range": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "category",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "revision",
+                  "entry"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/entries/{entryId}": {
+      "put": {
+        "operationId": "CharacterController_entrySave",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "entry": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "backgrounds",
+                          "disciplines",
+                          "virtues",
+                          "resources",
+                          "merits",
+                          "flaws",
+                          "powers",
+                          "weapons",
+                          "equipment"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "type": "integer"
+                      },
+                      "maxRating": {
+                        "type": "integer"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "roll": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "pool",
+                              "sum"
+                            ]
+                          },
+                          "terms": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "source": {
+                                  "type": "string",
+                                  "enum": [
+                                    "traits",
+                                    "backgrounds",
+                                    "disciplines",
+                                    "virtues",
+                                    "resources",
+                                    "entry",
+                                    "rating",
+                                    "fixed"
+                                  ]
+                                },
+                                "key": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "diceCount": {
+                            "type": "integer"
+                          },
+                          "modifier": {
+                            "type": "integer"
+                          },
+                          "target": {
+                            "type": "integer"
+                          },
+                          "audience": {
+                            "type": "string",
+                            "enum": [
+                              "PUBLIC",
+                              "GM",
+                              "BLIND"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "terms"
+                        ],
+                        "additionalProperties": false,
+                        "nullable": true
+                      },
+                      "shortcut": {
+                        "type": "boolean"
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "type": "number"
+                      },
+                      "equipped": {
+                        "type": "boolean"
+                      },
+                      "damage": {
+                        "type": "string"
+                      },
+                      "range": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "category",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "revision",
+                  "entry"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      },
+      "delete": {
+        "operationId": "CharacterController_entryDelete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/entries/{entryId}/roll": {
+      "post": {
+        "operationId": "CharacterController_entryRoll",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bonus": {
+                    "type": "integer"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "GM",
+                      "BLIND"
+                    ]
+                  }
+                },
+                "required": [
+                  "commandId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/export": {
+      "get": {
+        "operationId": "CharacterController_export",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/options": {
+      "post": {
+        "operationId": "CharacterController_addOption",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "entryId": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "entryId",
+                  "revision"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/drafts/{id}": {
+      "get": {
+        "operationId": "CharacterController_draft",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      },
+      "patch": {
+        "operationId": "CharacterController_patchDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attrs": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "skills": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "backgrounds": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "disciplines": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "virtues": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "priority": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "skillPriority": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "integer"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "bonus": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "merits": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "flaws": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "attrs",
+                      "skills",
+                      "backgrounds",
+                      "disciplines",
+                      "virtues",
+                      "priority",
+                      "skillPriority",
+                      "bonus",
+                      "merits",
+                      "flaws"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "data"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/drafts/{id}/validate": {
+      "post": {
+        "operationId": "CharacterController_validate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/drafts/{id}/complete": {
+      "post": {
+        "operationId": "CharacterController_complete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "revision": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "commandId",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/imports/{id}/commit": {
+      "post": {
+        "operationId": "CharacterController_commit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "commandId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/macros/{id}": {
+      "patch": {
+        "operationId": "CharacterController_macroPatch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "definition": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "string"
+                      },
+                      "b": {
+                        "type": "string"
+                      },
+                      "bonus": {
+                        "type": "integer"
+                      },
+                      "difficulty": {
+                        "type": "integer"
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "PUBLIC",
+                          "GM",
+                          "BLIND"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "a",
+                      "b",
+                      "bonus",
+                      "difficulty",
+                      "audience"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      },
+      "delete": {
+        "operationId": "CharacterController_macroDelete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/macros/{id}/roll": {
+      "post": {
+        "operationId": "CharacterController_roll",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "commandId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bonus": {
+                    "type": "integer"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "GM",
+                      "BLIND"
+                    ]
+                  }
+                },
+                "required": [
+                  "commandId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Characters / permissions / drafts"
+        ]
+      }
+    },
+    "/api/v1/scenes/{id}": {
+      "patch": {
+        "operationId": "SceneController_patch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "settings": {
+                    "type": "object",
+                    "properties": {
+                      "unitSize": {
+                        "type": "number"
+                      },
+                      "unitName": {
+                        "type": "string"
+                      },
+                      "snap": {
+                        "type": "boolean"
+                      },
+                      "backgroundAssetId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                      },
+                      "backgroundMode": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "fill"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "unitSize",
+                      "unitName",
+                      "snap",
+                      "backgroundAssetId",
+                      "backgroundMode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "objects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "tree",
+                            "building",
+                            "city",
+                            "crate",
+                            "water",
+                            "ground",
+                            "image",
+                            "path"
+                          ]
+                        },
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "w": {
+                          "type": "number"
+                        },
+                        "h": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "integer"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "assetId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "points": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number"
+                              },
+                              "y": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "kind",
+                        "x",
+                        "y",
+                        "w",
+                        "h",
+                        "z",
+                        "rotation"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    },
+    "/api/v1/scenes/{id}/tokens": {
+      "post": {
+        "operationId": "SceneController_token",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "characterId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "col": {
+                    "type": "number"
+                  },
+                  "row": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "characterId",
+                  "col",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    },
+    "/api/v1/tokens/{id}": {
+      "patch": {
+        "operationId": "SceneController_move",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "col": {
+                    "type": "number"
+                  },
+                  "row": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "col",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      },
+      "delete": {
+        "operationId": "SceneController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    },
+    "/api/v1/handouts/{id}": {
+      "patch": {
+        "operationId": "SceneController_handout",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "shared": {
+                    "type": "boolean"
+                  },
+                  "assetId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "revision": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/assets": {
+      "post": {
+        "operationId": "SceneController_upload",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/file": {
+      "get": {
+        "operationId": "SceneController_file",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Imagem privada sanitizada (Bearer obrigatório)",
+        "tags": [
+          "Scenes / assets / handouts"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Rollrift API",
+    "description": "VTT: campanhas, criação V20, fichas, cenas e dados. Autorização por recurso.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {}
+  }
+}

@@ -1,0 +1,20 @@
+services:
+  test-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rollrift
+      POSTGRES_PASSWORD: rollrift_test_only
+      POSTGRES_DB: rollrift_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rollrift -d rollrift_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    tmpfs: ["/var/lib/postgresql/data"]
+  api-tests:
+    build: {context: ., target: test}
+    environment:
+      DATABASE_URL: postgresql://rollrift:rollrift_test_only@test-postgres:5432/rollrift_test?schema=public
+    command: ["sh", "-c", "npm run db:migrate && npm run test:integration"]
+    depends_on:
+      test-postgres: {condition: service_healthy}

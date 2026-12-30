@@ -1,0 +1,116 @@
+{
+  "realm": "rollrift",
+  "enabled": true,
+  "displayName": "Rollrift",
+  "loginTheme": "rollrift",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "internationalizationEnabled": true,
+  "defaultLocale": "pt-BR",
+  "supportedLocales": ["pt-BR"],
+  "sslRequired": "none",
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "gm"
+      },
+      {
+        "name": "player"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "rollrift-web",
+      "name": "Rollrift",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "rollrift-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "rollrift-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "rollrift-test-cli",
+      "name": "Somente integração local",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "rollrift-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "rollrift-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "username": "mestre",
+      "email": "mestre@rollrift.local",
+      "firstName": "Mateus",
+      "lastName": "Mestre",
+      "enabled": true,
+      "emailVerified": true,
+      "requiredActions": [],
+      "realmRoles": [
+        "gm"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Mestre@12345",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "username": "jogador",
+      "email": "jogador@rollrift.local",
+      "firstName": "Marina",
+      "lastName": "Jogadora",
+      "enabled": true,
+      "emailVerified": true,
+      "requiredActions": [],
+      "realmRoles": [
+        "player"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Jogador@12345",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
